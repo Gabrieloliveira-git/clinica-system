@@ -56,19 +56,19 @@ export default function Consultas() {
 
       <main className="max-w-5xl mx-auto mt-8 px-4">
         <div className="bg-white rounded-xl shadow p-6 mb-8">
-          <h2 className="text-lg font-bold mb-4">{editando ? 'Editar Consulta' : 'Nova Consulta'}</h2>
+          <h2 className="text-lg font-bold mb-4 text-gray-800">{editando ? 'Editar Consulta' : 'Nova Consulta'}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <select className="border rounded p-2" value={form.paciente_id} onChange={e => setForm({ ...form, paciente_id: e.target.value })}>
+            <select className="border border-gray-400 rounded p-2 text-gray-900 bg-white" value={form.paciente_id} onChange={e => setForm({ ...form, paciente_id: e.target.value })}>
               <option value="">Selecione o paciente</option>
               {pacientes.map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}
             </select>
-            <select className="border rounded p-2" value={form.medico_id} onChange={e => setForm({ ...form, medico_id: e.target.value })}>
+            <select className="border border-gray-400 rounded p-2 text-gray-900 bg-white" value={form.medico_id} onChange={e => setForm({ ...form, medico_id: e.target.value })}>
               <option value="">Selecione o médico</option>
               {medicos.map(m => <option key={m.id} value={m.id}>{m.nome} - {m.especialidade}</option>)}
             </select>
-            <input className="border rounded p-2" type="date" value={form.data} onChange={e => setForm({ ...form, data: e.target.value })} />
-            <input className="border rounded p-2" type="time" value={form.hora} onChange={e => setForm({ ...form, hora: e.target.value })} />
-            <select className="border rounded p-2" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
+            <input className="border border-gray-400 rounded p-2 text-gray-900 bg-white" type="date" value={form.data} onChange={e => setForm({ ...form, data: e.target.value })} />
+            <input className="border border-gray-400 rounded p-2 text-gray-900 bg-white" type="time" value={form.hora} onChange={e => setForm({ ...form, hora: e.target.value })} />
+            <select className="border border-gray-400 rounded p-2 text-gray-900 bg-white" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
               <option value="agendada">Agendada</option>
               <option value="realizada">Realizada</option>
               <option value="cancelada">Cancelada</option>
@@ -83,18 +83,18 @@ export default function Consultas() {
         </div>
 
         <div className="bg-white rounded-xl shadow p-6">
-          <h2 className="text-lg font-bold mb-4">Lista de Consultas ({consultas.length})</h2>
-          {consultas.length === 0 ? <p className="text-gray-400">Nenhuma consulta agendada.</p> : (
+          <h2 className="text-lg font-bold mb-4 text-gray-800">Lista de Consultas ({consultas.length})</h2>
+          {consultas.length === 0 ? <p className="text-gray-600">Nenhuma consulta agendada.</p> : (
             <table className="w-full text-left">
-              <thead><tr className="border-b"><th className="py-2">Paciente</th><th>Médico</th><th>Especialidade</th><th>Data</th><th>Hora</th><th>Status</th><th>Ações</th></tr></thead>
+              <thead><tr className="border-b"><th className="py-2 text-gray-700">Paciente</th><th className="text-gray-700">Médico</th><th className="text-gray-700">Especialidade</th><th className="text-gray-700">Data</th><th className="text-gray-700">Hora</th><th className="text-gray-700">Status</th><th className="text-gray-700">Ações</th></tr></thead>
               <tbody>
                 {consultas.map(c => (
                   <tr key={c.id} className="border-b hover:bg-gray-50">
-                    <td className="py-2">{c.paciente_nome}</td>
-                    <td>{c.medico_nome}</td>
-                    <td>{c.especialidade}</td>
-                    <td>{c.data}</td>
-                    <td>{c.hora}</td>
+                    <td className="py-2 text-gray-800">{c.paciente_nome}</td>
+                    <td className="text-gray-800">{c.medico_nome}</td>
+                    <td className="text-gray-800">{c.especialidade}</td>
+                    <td className="text-gray-800">{c.data}</td>
+                    <td className="text-gray-800">{c.hora}</td>
                     <td><span className={`px-2 py-1 rounded text-sm font-semibold ${statusCor(c.status)}`}>{c.status}</span></td>
                     <td className="flex gap-2 py-2">
                       <button onClick={() => editar(c)} className="bg-yellow-400 text-white px-3 py-1 rounded hover:bg-yellow-500 text-sm">Editar</button>
