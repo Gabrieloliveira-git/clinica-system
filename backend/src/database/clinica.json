@@ -1,0 +1,29 @@
+{
+  "pacientes": [
+    {
+      "id": 1780361702521,
+      "nome": "gabriel de oliveira branco",
+      "cpf": "119.845.139-40",
+      "telefone": "49 991708146",
+      "data_nascimento": "2006-03-27"
+    }
+  ],
+  "medicos": [
+    {
+      "id": 1780361805777,
+      "nome": "Harry potter",
+      "especialidade": "magia",
+      "crm": "886000"
+    }
+  ],
+  "consultas": [
+    {
+      "id": 1780361832193,
+      "paciente_id": 1780361702521,
+      "medico_id": 1780361805777,
+      "data": "2020-05-03",
+      "hora": "09:30",
+      "status": "agendada"
+    }
+  ]
+}
